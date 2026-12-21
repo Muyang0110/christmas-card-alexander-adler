@@ -1422,7 +1422,7 @@
     );
   }
 
-  function openPreview() {
+  function openPreview(playMusic = true) {
     lastPreviewFocus = document.activeElement;
     hidePreviewActions();
     resetDecorShowcase();
@@ -1437,7 +1437,9 @@
     document.body.classList.add("preview-is-open");
     elements.previewCaption.textContent = "";
     createSnow();
-    musicBox.play();
+    if (playMusic !== false) {
+      musicBox.play();
+    }
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -2817,7 +2819,7 @@
 
     const params = new URLSearchParams(window.location.search);
     if (initial.fromSharedLink || params.get("mode") !== "edit") {
-      window.setTimeout(openPreview, 80);
+      window.setTimeout(() => openPreview(false), 80);
     }
   }
 
