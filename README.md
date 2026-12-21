@@ -8,7 +8,7 @@
 
 https://muyang0110.github.io/christmas-card-alexander-adler/
 
-这个地址可直接发给 Alexander。需要编辑时，打开网址并加上 `?mode=edit`，或在预览中点左上角返回按钮。浏览器可能阻止自动播放音乐，可点右上角音乐按钮播放。
+这个地址可直接发给 Alexander。需要编辑时，打开网址并加上 `?mode=edit`，或在预览中点左上角返回按钮。音乐需点击右上角按钮播放。
 
 ## 本地预览
 
