@@ -12,85 +12,85 @@
   const THEMES = [
     {
       id: "ivory",
-      name: "暖纸晨光",
-      description: "奶油纸色，温暖安静",
+      name: "Warm Ivory",
+      description: "Soft, warm ivory paper",
     },
     {
       id: "sage",
-      name: "松林暮色",
-      description: "低饱和绿色，清冷温柔",
+      name: "Pine Dusk",
+      description: "Muted pine green",
     },
     {
       id: "berry",
-      name: "莓果夜色",
-      description: "暗红与深绿，更有圣诞夜感",
+      name: "Berry Night",
+      description: "Deep red and forest green",
     },
   ];
 
   const ASSETS = [
     {
       id: "gift-flat",
-      name: "红盒黄丝带",
+      name: "Gold Ribbon",
       src: "./assets/elements/gift-flat.webp",
       pose: { x: 24, y: 67, size: 19, rotation: -5 },
     },
     {
       id: "gift-cube",
-      name: "方形红礼盒",
+      name: "Red Gift",
       src: "./assets/elements/gift-cube.webp",
       pose: { x: 79, y: 58, size: 16, rotation: 6 },
     },
     {
       id: "gift-blue-bow",
-      name: "蓝结大礼盒",
+      name: "Blue Bow Gift",
       src: "./assets/elements/gift-blue-bow.webp",
       pose: { x: 80, y: 69, size: 18, rotation: 3 },
     },
     {
       id: "gift-frosted",
-      name: "冰霜圆礼盒",
+      name: "Frosted Gift",
       src: "./assets/elements/gift-frosted.webp",
       pose: { x: 21, y: 57, size: 16, rotation: -4 },
     },
     {
       id: "tree-truck",
-      name: "运树小卡车",
+      name: "Tree Truck",
       src: "./assets/elements/tree-truck.webp",
       pose: { x: 78, y: 51, size: 20, rotation: 2 },
     },
     {
       id: "gift-stack",
-      name: "礼物叠叠乐",
+      name: "Gift Stack",
       src: "./assets/elements/gift-stack.webp",
       pose: { x: 21, y: 70, size: 18, rotation: -6 },
     },
     {
       id: "santa",
-      name: "圣诞老人",
+      name: "Santa",
       src: "./assets/elements/santa.webp",
       pose: { x: 17, y: 37, size: 14, rotation: -4 },
     },
     {
       id: "elf",
-      name: "圣诞小精灵",
+      name: "Christmas Elf",
       src: "./assets/elements/elf.webp",
       pose: { x: 82, y: 36, size: 10, rotation: 4 },
     },
     {
       id: "star",
-      name: "金色挂星",
+      name: "Gold Star",
       src: "./assets/elements/star.webp",
       pose: { x: 80, y: 25, size: 10, rotation: 8 },
     },
     {
       id: "candy-cane",
-      name: "红白糖果棒",
+      name: "Candy Cane",
       src: "./assets/elements/candy-cane.webp",
       pose: { x: 14, y: 48, size: 8, rotation: -9 },
     },
     {
       id: "cocoa-mug",
-      name: "热可可杯",
+      name: "Hot Cocoa",
       src: "./assets/elements/cocoa-mug.webp",
       pose: { x: 83, y: 46, size: 12, rotation: 5 },
     },
@@ -504,14 +504,14 @@
   function saveState() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      elements.saveStatus.textContent = "已自动保存";
+      elements.saveStatus.textContent = "Saved automatically";
     } catch {
-      elements.saveStatus.textContent = "仅本次有效";
+      elements.saveStatus.textContent = "Saved for this session only";
     }
   }
 
   function scheduleSave() {
-    elements.saveStatus.textContent = "正在保存";
+    elements.saveStatus.textContent = "Saving…";
     window.clearTimeout(saveTimer);
     saveTimer = window.setTimeout(saveState, 260);
   }
@@ -520,7 +520,7 @@
     const card = document.createElement("article");
     card.className = `christmas-card${interactive ? " is-interactive" : ""}`;
     card.dataset.theme = state.theme;
-    card.setAttribute("aria-label", "用户制作的圣诞贺卡");
+    card.setAttribute("aria-label", "Personalized Christmas card");
 
     card.innerHTML = `
       <img class="card-background" src="${CARD_BACKGROUND}" alt="" draggable="false" decoding="async" fetchpriority="high" />
@@ -601,7 +601,7 @@
     textBlock.className = "card-text-block";
     textBlock.dataset.id = TEXT_ID;
     textBlock.dataset.color = state.text.color;
-    textBlock.setAttribute("aria-label", "贺卡文字");
+    textBlock.setAttribute("aria-label", "Card message");
     textBlock.style.left = `${state.text.x}%`;
     textBlock.style.top = `${state.text.y}%`;
     textBlock.style.fontSize = `${state.text.size}cqw`;
@@ -707,21 +707,21 @@
     if (kind === "delete") {
       button.setAttribute(
         "aria-label",
-        isText ? "删除贺卡文字" : "删除这个装饰",
+        isText ? "Delete card message" : "Remove decoration",
       );
       button.innerHTML =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>';
     } else if (kind === "rotate") {
       button.setAttribute(
         "aria-label",
-        isText ? "拖动旋转文字" : "拖动旋转这个装饰",
+        isText ? "Drag to rotate text" : "Drag to rotate decoration",
       );
       button.innerHTML =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 1 1-.2 6M4 9V4m0 5h5"/></svg>';
     } else {
       button.setAttribute(
         "aria-label",
-        isText ? "拖动缩放文字" : "拖动缩放这个装饰",
+        isText ? "Drag to resize text" : "Drag to resize decoration",
       );
       button.innerHTML =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg>';
@@ -736,7 +736,7 @@
     controls.setAttribute("role", "group");
     controls.setAttribute(
       "aria-label",
-      targetId === TEXT_ID ? "文字调整" : "装饰调整",
+      targetId === TEXT_ID ? "Text controls" : "Decoration controls",
     );
     controls.addEventListener("pointerdown", (event) =>
       event.stopPropagation(),
@@ -889,7 +889,7 @@
       button.className = `theme-option${state.theme === theme.id ? " is-selected" : ""}`;
       button.dataset.theme = theme.id;
       button.setAttribute("aria-pressed", String(state.theme === theme.id));
-      button.setAttribute("aria-label", `使用${theme.name}背景`);
+      button.setAttribute("aria-label", `Use ${theme.name} background`);
       button.innerHTML = `
         <span class="theme-thumb">
           <img src="${CARD_BACKGROUND}" alt="" draggable="false" decoding="async" fetchpriority="low" />
@@ -939,7 +939,7 @@
       button.dataset.assetId = asset.id;
       button.setAttribute(
         "aria-label",
-        `添加${asset.name}${isUsed ? `，已有 ${usedCount} 个` : ""}`,
+        `Add ${asset.name}${isUsed ? ` (${usedCount} on card)` : ""}`,
       );
       button.innerHTML = `
         <span class="decor-option__art">
@@ -960,7 +960,7 @@
 
   function toggleAsset(asset) {
     if (state.elements.length >= MAX_DECORATION_INSTANCES) {
-      showToast("装饰数量已达上限，请先删除一些再添加");
+      showToast("Decoration limit reached. Remove one before adding more.");
       return;
     }
 
@@ -990,7 +990,7 @@
     renderEditorCard();
     renderDecorGrid();
     scheduleSave();
-    showToast(`已添加「${asset.name}」，再次点按可继续添加`);
+    showToast(`Added ${asset.name}. Tap again to add another.`);
   }
 
   function selectElement(id) {
@@ -1290,7 +1290,7 @@
   }
 
   function resetCard() {
-    const accepted = window.confirm("要清空当前内容并重新制作吗？");
+    const accepted = window.confirm("Reset this card to its original design?");
     if (!accepted) {
       return;
     }
@@ -1301,12 +1301,12 @@
     renderDecorGrid();
     renderEditorCard();
     saveState();
-    showToast("已恢复为默认圣诞贺卡");
+    showToast("Original card restored.");
   }
 
   function clearDecorations() {
     if (state.elements.length === 0) {
-      showToast("当前还没有添加装饰");
+      showToast("There are no decorations to remove.");
       return;
     }
     state.elements = [];
@@ -1314,7 +1314,7 @@
     renderEditorCard();
     renderDecorGrid();
     scheduleSave();
-    showToast("已移除全部装饰");
+    showToast("All decorations removed.");
   }
 
   function resetDecorShowcase() {
@@ -1382,7 +1382,7 @@
   function finishTreePlacement() {
     previewCardElement?.classList.remove("is-tree-entering");
     previewCardElement?.classList.add("is-tree-revealed", "is-celebrating");
-    elements.previewCaption.textContent = "长按贺卡，保存或分享";
+    elements.previewCaption.textContent = "Press and hold to save or share";
   }
 
   function beginTreeReveal() {
@@ -1628,7 +1628,7 @@
   async function shareCard() {
     const shareUrl = buildShareUrl();
     const shareData = {
-      title: "一份写给你的圣诞心意",
+      title: "A Christmas card for you",
       text: state.text.content.trim() || "Frohe Weihnachten! 圣诞快乐！",
       url: shareUrl,
     };
@@ -1648,11 +1648,11 @@
       await copyText(shareUrl);
       showToast(
         window.location.protocol === "file:"
-          ? "链接已复制；部署上线后对方才能直接打开"
-          : "分享链接已复制",
+          ? "Link copied. Publish the card online before sharing it."
+          : "Share link copied.",
       );
     } catch {
-      window.prompt("复制下面的贺卡链接：", shareUrl);
+      window.prompt("Copy this card link:", shareUrl);
     }
   }
 
@@ -2524,15 +2524,15 @@
       <div class="save-dialog__header">
         <div>
           <span>ANIMATED CHRISTMAS CARD</span>
-          <strong>正在生成完整动画</strong>
+          <strong>Creating your video</strong>
         </div>
       </div>
       <div class="video-progress">
         <div class="video-progress__track">
           <span class="video-progress__bar"></span>
         </div>
-        <p class="video-progress__status">正在准备素材…</p>
-        <small>视频将包含背景音乐，请保持页面打开。</small>
+        <p class="video-progress__status">Preparing the animation…</p>
+        <small>Keep this page open while the video is being recorded.</small>
       </div>
     `;
     document.body.append(dialog);
@@ -2549,7 +2549,7 @@
         dialog.querySelector(".video-progress__bar").style.width =
           `${percentage}%`;
         dialog.querySelector(".video-progress__status").textContent =
-          `正在录制动画 ${percentage}%`;
+          `Recording animation: ${percentage}%`;
       },
     };
   }
@@ -2565,9 +2565,9 @@
     header.innerHTML = `
       <div>
         <span>YOUR ANIMATION IS READY</span>
-        <strong>圣诞贺卡动画</strong>
+        <strong>Christmas card animation</strong>
       </div>
-      <button type="button" aria-label="关闭视频窗口">×</button>
+      <button type="button" aria-label="Close video preview">×</button>
     `;
     const video = document.createElement("video");
     video.className = "video-preview";
@@ -2583,13 +2583,13 @@
     const audioNote = document.createElement("p");
     audioNote.className = "video-dialog__note";
     audioNote.textContent = result.hasAudio
-      ? "已包含背景音乐"
-      : "当前浏览器未能写入音轨";
+      ? "Background music included."
+      : "This browser exported the video without audio.";
     const saveLink = document.createElement("a");
     saveLink.className = "video-save-button";
     saveLink.href = url;
     saveLink.download = filename;
-    saveLink.textContent = "保存视频";
+    saveLink.textContent = "Save video";
     actions.append(saveLink);
 
     if (navigator.canShare) {
@@ -2598,13 +2598,13 @@
         const shareButton = document.createElement("button");
         shareButton.type = "button";
         shareButton.className = "video-share-button";
-        shareButton.textContent = "分享视频";
+        shareButton.textContent = "Share video";
         shareButton.addEventListener("click", async () => {
           try {
-            await navigator.share({ files: [file], title: "我的圣诞贺卡动画" });
+            await navigator.share({ files: [file], title: "My animated Christmas card" });
           } catch (error) {
             if (error?.name !== "AbortError") {
-              showToast("视频分享失败，请直接保存");
+              showToast("Could not share the video. Try saving it first.");
             }
           }
         });
@@ -2633,16 +2633,16 @@
         progress.update(value),
       );
       showVideoPreview(result, progress.dialog);
-      showToast("动画视频已生成");
+      showToast("Your video is ready.");
     } catch (error) {
       progress.dialog.close();
       progress.dialog.remove();
       if (error?.message === "file-protocol-export") {
-        showToast("请通过网站地址打开后再生成视频");
+        showToast("Open the card online to create a video.");
       } else if (error?.message === "video-not-supported") {
-        showToast("当前浏览器不支持视频导出，请使用最新版 Chrome、Edge 或 Safari");
+        showToast("Video export is unavailable in this browser. Try the latest Chrome, Edge, or Safari.");
       } else {
-        showToast("视频生成失败，请稍后重试");
+        showToast("Could not create the video. Please try again.");
       }
     } finally {
       elements.saveVideoButton.disabled = false;
@@ -2656,11 +2656,11 @@
       <div class="save-dialog__header">
         <div>
           <span>YOUR CARD IS READY</span>
-          <strong>长按图片保存到相册</strong>
+          <strong>Press and hold the image to save it</strong>
         </div>
-        <button type="button" aria-label="关闭保存窗口">×</button>
+        <button type="button" aria-label="Close image preview">×</button>
       </div>
-      <img alt="保存预览" />
+      <img alt="Image preview of your Christmas card" />
     `;
     const image = dialog.querySelector("img");
     image.src = dataUrl;
@@ -2692,8 +2692,9 @@
 
   async function saveCardAsImage() {
     elements.saveCardButton.disabled = true;
-    const originalLabel = elements.saveCardButton.textContent;
-    elements.saveCardButton.textContent = "正在生成";
+    const label = elements.saveCardButton.querySelector("span");
+    const originalLabel = label.textContent;
+    label.textContent = "Creating…";
     try {
       const dataUrl = await createCardImage();
       const isIos =
@@ -2703,17 +2704,17 @@
         showSavePreview(dataUrl);
       } else {
         triggerDownload(dataUrl);
-        showToast("贺卡图片已生成");
+        showToast("Your card image is ready.");
       }
     } catch (error) {
       if (error?.message === "file-protocol-export") {
-        showToast("请通过本地服务器或网站地址打开后再保存图片");
+        showToast("Open the card online or on a local server to save an image.");
       } else {
-        showToast("图片生成失败，请稍后重试");
+        showToast("Could not create the image. Please try again.");
       }
     } finally {
       elements.saveCardButton.disabled = false;
-      elements.saveCardButton.textContent = originalLabel;
+      label.textContent = originalLabel;
     }
   }
 
@@ -2818,7 +2819,7 @@
 
     if (initial.invalidSharedLink) {
       window.setTimeout(
-        () => showToast("分享链接内容不完整，已为你加载默认贺卡"),
+        () => showToast("This share link is incomplete. The original card was opened."),
         500,
       );
     }
