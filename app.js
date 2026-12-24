@@ -408,11 +408,12 @@
   class BackgroundMusicPlayer {
     constructor(source, onStateChange, onError) {
       this.audio = new Audio();
-      this.audio.src = source;
+      this.source = source;
       this.audio.loop = true;
       this.audio.preload = "none";
       this.audio.volume = 0;
       this.playing = false;
+      this.playRequest = 0;
       this.fadeTimer = 0;
       this.onStateChange = onStateChange;
       this.onError = onError;
@@ -432,17 +433,27 @@
     }
 
     async play() {
+      const request = ++this.playRequest;
       try {
+        if (!this.audio.hasAttribute("src") || this.audio.error) {
+          this.audio.src = this.source;
+        }
         if (this.audio.readyState > 0) {
           this.audio.currentTime = 0;
         }
         this.audio.volume = 0;
         await this.audio.play();
+        if (request !== this.playRequest) {
+          return false;
+        }
         this.playing = true;
         this.fadeTo(0.48);
         this.onStateChange?.(true);
         return true;
       } catch {
+        if (request !== this.playRequest) {
+          return false;
+        }
         this.playing = false;
         this.onStateChange?.(false);
         this.onError?.();
@@ -451,9 +462,7 @@
     }
 
     pause() {
-      if (!this.playing) {
-        return;
-      }
+      ++this.playRequest;
       this.playing = false;
       window.clearInterval(this.fadeTimer);
       this.audio.pause();
@@ -461,18 +470,15 @@
     }
 
     stop() {
-      this.playing = false;
-      window.clearInterval(this.fadeTimer);
-      this.audio.pause();
+      this.pause();
       if (this.audio.readyState > 0) {
         this.audio.currentTime = 0;
       }
       this.audio.volume = 0;
-      this.onStateChange?.(false);
     }
 
     async toggle() {
-      if (this.playing) {
+      if (this.playing || !this.audio.paused) {
         this.pause();
         return false;
       }
@@ -483,7 +489,7 @@
   const musicBox = new BackgroundMusicPlayer(
     BACKGROUND_MUSIC_SRC,
     updateMusicUi,
-    () => showToast("背景音乐加载失败，请稍后重试"),
+    () => showToast("Die Musik konnte nicht abgespielt werden. Bitte versuche es erneut."),
   );
 
   function showToast(message) {
@@ -1422,7 +1428,7 @@
     );
   }
 
-  function openPreview(playMusic = true) {
+  function openPreview() {
     lastPreviewFocus = document.activeElement;
     hidePreviewActions();
     resetDecorShowcase();
@@ -1437,19 +1443,14 @@
     document.body.classList.add("preview-is-open");
     elements.previewCaption.textContent = "";
     createSnow();
-    if (playMusic !== false) {
-      musicBox.play();
-    }
-
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
     window.clearTimeout(decorationTimer);
     if (reducedMotion) {
-      previewCardElement?.classList.add("is-tree-revealed", "is-celebrating");
-      elements.previewScreen.classList.remove("is-revealing");
-      elements.previewCaption.textContent = "长按贺卡，保存或分享";
+      finishTreePlacement();
+      elements.previewScreen.classList.replace("is-revealing", "is-card-revealed");
     } else {
       decorationTimer = window.setTimeout(startDecorShowcase, 3000);
     }
@@ -1469,7 +1470,7 @@
     window.clearTimeout(revealTimer);
     window.clearTimeout(decorationTimer);
     window.clearTimeout(placementTimer);
-    elements.previewScreen.classList.remove("is-open", "is-revealing");
+    elements.previewScreen.classList.remove("is-open", "is-revealing", "is-card-revealed");
     elements.previewScreen.hidden = true;
     elements.previewScreen.removeAttribute("aria-modal");
     document.querySelector("#editorApp").inert = false;
@@ -1583,7 +1584,7 @@
     elements.previewMusicButton.setAttribute("aria-pressed", String(isPlaying));
     elements.previewMusicButton.setAttribute(
       "aria-label",
-      isPlaying ? "暂停音乐" : "播放音乐",
+      isPlaying ? "Musik pausieren" : "Musik einschalten",
     );
   }
 
@@ -2725,6 +2726,11 @@
     elements.openPreviewButton.addEventListener("click", openPreview);
     elements.closePreviewButton.addEventListener("click", closePreview);
     elements.previewMusicButton.addEventListener("click", togglePreviewMusic);
+    elements.previewCardStage.addEventListener("animationend", (event) => {
+      if (event.animationName === "tree-text-in") {
+        elements.previewScreen.classList.add("is-card-revealed");
+      }
+    });
     elements.previewCardStage.addEventListener(
       "pointerdown",
       startPreviewLongPress,
@@ -2795,7 +2801,7 @@
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && musicBox.playing) {
+      if (document.hidden) {
         musicBox.pause();
       }
     });
@@ -2819,7 +2825,7 @@
 
     const params = new URLSearchParams(window.location.search);
     if (initial.fromSharedLink || params.get("mode") !== "edit") {
-      window.setTimeout(() => openPreview(false), 80);
+      window.setTimeout(openPreview, 80);
     }
   }
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" prefix="og: https://ogp.me/ns#">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -11,6 +11,16 @@
       content="挑选圣诞装饰、写下祝福，制作一张会发光、会唱歌的电子圣诞贺卡。"
     />
     <title>圣诞电子贺卡 · 动画版</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content="Frohe Weihnachten, Alex!" />
+    <meta property="og:description" content="Eine persönliche Weihnachtskarte für dich. Liebe Grüße, Muyang." />
+    <meta property="og:url" content="https://muyang0110.github.io/christmas-card-alexander-adler/" />
+    <meta property="og:image" content="https://muyang0110.github.io/christmas-card-alexander-adler/assets/whatsapp-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Frohe Weihnachten, Alex! Eine Weihnachtskarte mit Tannenbaum und rotem Umschlag." />
     <link
       rel="preload"
       as="image"
@@ -19,8 +29,8 @@
       fetchpriority="high"
     />
     <link rel="stylesheet" href="./assets/fonts/liansheng-subset.css" />
-    <link rel="stylesheet" href="./styles.css?v=20261222-1" />
-    <script src="./app.js?v=20261222-2" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261225-1" />
+    <script src="./app.js?v=20261225-1" defer></script>
   </head>
   <body>
     <div class="page-atmosphere" aria-hidden="true">
@@ -210,7 +220,8 @@
           class="preview-round-button preview-music-button"
           id="previewMusicButton"
           type="button"
-          aria-label="播放音乐"
+          lang="de"
+          aria-label="Musik einschalten"
           aria-pressed="false"
         >
           <svg class="music-play-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -220,6 +231,7 @@
             <path d="M8 6v12M16 6v12" />
           </svg>
           <span class="music-pulse" aria-hidden="true"></span>
+          <span class="preview-music-label" aria-hidden="true">Musik einschalten</span>
         </button>
       </header>
 

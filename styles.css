@@ -1165,6 +1165,34 @@ textarea:focus-visible {
 
 .preview-music-button {
   position: relative;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.preview-music-label {
+  display: none;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.preview-screen.is-card-revealed .preview-music-button:not(.is-playing) {
+  width: auto;
+  gap: 6px;
+  padding: 0 13px 0 10px;
+  border-color: rgba(254, 226, 172, 0.55);
+  border-radius: 999px;
+  background: #4d1d1b;
+}
+
+.preview-screen.is-card-revealed .preview-music-button:not(.is-playing) .preview-music-label {
+  display: inline;
+}
+
+.preview-music-button:focus-visible {
+  outline: 2px solid #fee2ac;
+  outline-offset: 3px;
 }
 
 .preview-music-button .music-pause-icon {

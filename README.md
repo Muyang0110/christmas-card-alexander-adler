@@ -8,7 +8,7 @@
 
 https://muyang0110.github.io/christmas-card-alexander-adler/
 
-这个地址可直接发给 Alexander。需要编辑时，打开网址并加上 `?mode=edit`，或在预览中点左上角返回按钮。音乐需点击右上角按钮播放。
+这个地址可直接发给 Alexander。需要编辑时，打开网址并加上 `?mode=edit`，或在预览中点左上角返回按钮。贺卡默认静音，动画结束后点击右上角的「Musik einschalten」即可播放音乐。
 
 ## 本地预览
 
@@ -47,7 +47,7 @@ node serve.js
 - 文字图层固定在全部装饰之上。
 - 编辑内容自动保存在当前浏览器。
 - 点击预览后直接显示完整贺卡，由全屏黑场渐亮到卡片和树上灯光。
-- 预览时会自动启用树上小灯闪烁和雪花，并播放 Pixabay 免费曲目 `Uplifting Christmas`。
+- 预览时会自动启用树上小灯闪烁和雪花。背景音乐是 Pixabay 曲目 `Uplifting Christmas`，点击音乐按钮后加载并播放。
 - 预览默认隐藏操作按钮，长按贺卡后显示保存图片、保存视频和分享贺卡。
 - 保存为 900 × 1200 PNG。
 - 支持录制完整动画并导出为 720 × 1280、包含背景音乐的 MP4 或 WebM 视频。
@@ -63,6 +63,8 @@ node serve.js
 - 拖动装饰时使用 `requestAnimationFrame` 合并位置更新，降低连续指针事件的渲染压力。
 
 ## 分享说明
+
+原有网址提供德语标题和专用封面 `assets/whatsapp-cover.jpg`，供 WhatsApp 等支持 Open Graph 的应用生成链接预览。
 
 点击“分享贺卡”会优先调用系统分享面板，否则复制带配置参数的链接。要发给别人，需要先把整个 `christmas-card` 文件夹部署到任意静态网站平台，例如：
 
