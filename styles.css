@@ -1178,6 +1178,9 @@ textarea:focus-visible {
 }
 
 .preview-screen.is-card-revealed .preview-music-button:not(.is-playing) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: auto;
   gap: 6px;
   padding: 0 13px 0 10px;
